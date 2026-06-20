@@ -1,0 +1,52 @@
+DISEASE: Breast Cancer
+============================================================
+
+--- Logistic Regression ---
+Best Params: {'model__C': 1, 'model__max_iter': 2000, 'model__solver': 'lbfgs'}
+              precision    recall  f1-score   support
+
+           0       0.96      0.99      0.97        72
+           1       0.97      0.93      0.95        42
+
+    accuracy                           0.96       114
+   macro avg       0.97      0.96      0.96       114
+weighted avg       0.97      0.96      0.96       114
+
+
+--- Support Vector Machine ---
+Best Params: {'model__C': 100, 'model__gamma': 'scale', 'model__kernel': 'rbf'}
+              precision    recall  f1-score   support
+
+           0       0.97      0.99      0.98        72
+           1       0.98      0.95      0.96        42
+
+    accuracy                           0.97       114
+   macro avg       0.97      0.97      0.97       114
+weighted avg       0.97      0.97      0.97       114
+
+
+--- Random Forest ---
+Best Params: {'model__max_depth': None, 'model__min_samples_split': 5, 'model__n_estimators': 100}
+              precision    recall  f1-score   support
+
+           0       0.96      1.00      0.98        72
+           1       1.00      0.93      0.96        42
+
+    accuracy                           0.97       114
+   macro avg       0.98      0.96      0.97       114
+weighted avg       0.97      0.97      0.97       114
+
+
+--- XGBoost ---
+Best Params: {'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__n_estimators': 400}
+              precision    recall  f1-score   support
+
+           0       0.95      1.00      0.97        72
+           1       1.00      0.90      0.95        42
+
+    accuracy                           0.96       114
+   macro avg       0.97      0.95      0.96       114
+weighted avg       0.97      0.96      0.96       114
+
+
+BEST MODEL (by F1): Support Vector Machine

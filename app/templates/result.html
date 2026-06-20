@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ disease_label }} Result{% endblock %}
+
+{% block content %}
+
+{% if error %}
+
+  <section class="hero">
+    <span class="eyebrow">{{ disease_label }}</span>
+    <h1>Assessment Could Not Complete</h1>
+  </section>
+
+  <div class="error-card">
+    <h2>Something needs attention</h2>
+    <p>{{ error }}</p>
+  </div>
+
+  <div class="result-actions">
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">&larr; Back to panels</a>
+  </div>
+
+{% else %}
+
+  {% set pct = result.probability_percent %}
+  {% set is_positive = result.predicted_class == 1 %}
+  {% set band = "high" if pct >= 66 else ("moderate" if pct >= 33 else "low") %}
+
+  <section class="hero">
+    <span class="eyebrow">{{ disease_label }} &middot; Result</span>
+    <h1>Assessment Complete</h1>
+  </section>
+
+  <div class="result-card">
+    <div class="result-top">
+      <div>
+        <p class="result-label">Predicted outcome</p>
+        <p class="result-headline {{ 'risk-high' if is_positive else 'risk-low' }}">{{ result.predicted_label }}</p>
+      </div>
+      <span class="model-tag mono">Model: {{ result.model_used }}</span>
+    </div>
+
+    <p class="result-label">Predicted probability of positive finding</p>
+    <div class="readout-number">{{ "%.1f"|format(pct) }}<span class="unit">%</span></div>
+
+    <div class="gauge">
+      <div class="gauge-marker" style="left: {{ pct }}%;"></div>
+    </div>
+    <div class="gauge-scale">
+      <span>0%</span>
+      <span>50%</span>
+      <span>100%</span>
+    </div>
+
+    <span class="risk-band {{ band }}">{{ band }} probability band</span>
+
+    <div class="result-actions">
+      <a href="{{ url_for('predict', disease=result.disease) }}" class="btn">Run Another Assessment</a>
+      <a href="{{ url_for('home') }}" class="btn btn-secondary">&larr; Back to panels</a>
+    </div>
+  </div>
+
+{% endif %}
+
+{% endblock %}

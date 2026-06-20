@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Disease Prediction from Medical Data{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="{{ url_for('home') }}" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 32" class="ecg-svg" preserveAspectRatio="none">
+          <polyline class="ecg-trace" fill="none" stroke="currentColor" stroke-width="2"
+            points="0,16 18,16 24,4 30,28 36,16 50,16 56,10 62,22 68,16 120,16" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">MedPredict<span class="brand-dot">AI</span></span>
+        <span class="brand-sub">Clinical Decision Support</span>
+      </span>
+    </a>
+    <nav class="site-nav">
+      {% for key, label in all_diseases %}
+        <a href="{{ url_for('predict', disease=key) }}" class="nav-link">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+
+<main class="wrap main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="disclaimer">
+      <strong>Not a diagnosis.</strong> Output reflects statistical pattern-matching against historical
+      datasets and is intended for educational / portfolio demonstration only. Always consult a licensed
+      clinician for medical decisions.
+    </p>
+    <p class="footer-meta">Disease Prediction from Medical Data &middot; Logistic Regression / SVM / Random Forest / XGBoost &middot; scikit-learn + Flask</p>
+  </div>
+</footer>
+
+</body>
+</html>

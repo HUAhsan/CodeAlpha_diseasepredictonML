@@ -1,0 +1,66 @@
+{
+  "logistic_regression": {
+    "model_name": "Logistic Regression",
+    "best_params": {
+      "model__C": 0.01,
+      "model__max_iter": 2000,
+      "model__solver": "lbfgs"
+    },
+    "metrics": {
+      "accuracy": 0.819672131147541,
+      "precision": 0.8055555555555556,
+      "recall": 0.8787878787878788,
+      "f1_score": 0.8405797101449275,
+      "roc_auc": 0.8852813852813853
+    },
+    "train_seconds": 0.47
+  },
+  "svm": {
+    "model_name": "Support Vector Machine",
+    "best_params": {
+      "model__C": 100,
+      "model__gamma": 0.001,
+      "model__kernel": "rbf"
+    },
+    "metrics": {
+      "accuracy": 0.819672131147541,
+      "precision": 0.8055555555555556,
+      "recall": 0.8787878787878788,
+      "f1_score": 0.8405797101449275,
+      "roc_auc": 0.8733766233766235
+    },
+    "train_seconds": 8.97
+  },
+  "random_forest": {
+    "model_name": "Random Forest",
+    "best_params": {
+      "model__max_depth": 5,
+      "model__min_samples_split": 10,
+      "model__n_estimators": 100
+    },
+    "metrics": {
+      "accuracy": 0.7704918032786885,
+      "precision": 0.7878787878787878,
+      "recall": 0.7878787878787878,
+      "f1_score": 0.7878787878787878,
+      "roc_auc": 0.8571428571428572
+    },
+    "train_seconds": 67.58
+  },
+  "xgboost": {
+    "model_name": "XGBoost",
+    "best_params": {
+      "model__learning_rate": 0.2,
+      "model__max_depth": 5,
+      "model__n_estimators": 100
+    },
+    "metrics": {
+      "accuracy": 0.7049180327868853,
+      "precision": 0.7272727272727273,
+      "recall": 0.7272727272727273,
+      "f1_score": 0.7272727272727273,
+      "roc_auc": 0.8398268398268398
+    },
+    "train_seconds": 8.76
+  }
+}

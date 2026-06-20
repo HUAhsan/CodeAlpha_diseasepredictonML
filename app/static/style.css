@@ -1,0 +1,483 @@
+/* ==========================================================================
+   Disease Prediction from Medical Data -- Design tokens
+   Palette:
+     --paper   #F5F7F7  clinical off-white background
+     --panel   #FFFFFF  card / surface background
+     --ink     #102A33  primary text (deep teal-black)
+     --ink-2   #4B6168  secondary text
+     --line    #DDE6E6  hairline borders
+     --teal    #0E7C7B  primary brand / actions
+     --teal-d  #0A5958  primary hover / pressed
+     --amber   #D97706  moderate-risk accent
+     --red     #C0392B  high-risk accent
+     --green   #1E8A5F  low-risk / healthy accent
+   Type:
+     display/body -> "IBM Plex Sans"
+     data/utility  -> "IBM Plex Mono"
+   ========================================================================== */
+
+:root {
+  --paper: #F5F7F7;
+  --panel: #FFFFFF;
+  --ink: #102A33;
+  --ink-2: #4B6168;
+  --line: #DDE6E6;
+  --teal: #0E7C7B;
+  --teal-d: #0A5958;
+  --teal-tint: #E6F3F2;
+  --amber: #D97706;
+  --amber-tint: #FDF1E1;
+  --red: #C0392B;
+  --red-tint: #FBEAE8;
+  --green: #1E8A5F;
+  --green-tint: #E7F4ED;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(16, 42, 51, 0.04), 0 6px 20px rgba(16, 42, 51, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono { font-family: "IBM Plex Mono", "SFMono-Regular", monospace; }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a { color: inherit; }
+
+/* -------------------------------------------------------------------- */
+/* Header / signature ECG element                                       */
+/* -------------------------------------------------------------------- */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-mark {
+  width: 56px;
+  height: 28px;
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.ecg-svg { width: 100%; height: 100%; overflow: visible; }
+
+.ecg-trace {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: ecg-draw 2.6s ease-in-out infinite;
+}
+
+@keyframes ecg-draw {
+  0%   { stroke-dashoffset: 220; opacity: 0.35; }
+  55%  { stroke-dashoffset: 0;   opacity: 1; }
+  100% { stroke-dashoffset: -220; opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecg-trace { animation: none; stroke-dashoffset: 0; opacity: 1; }
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-title { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+.brand-dot { color: var(--teal); }
+.brand-sub {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-link {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-link:hover { background: var(--teal-tint); color: var(--teal-d); }
+
+/* -------------------------------------------------------------------- */
+/* Main content                                                         */
+/* -------------------------------------------------------------------- */
+.main-content { padding: 48px 24px 64px; }
+
+.hero { margin-bottom: 40px; }
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-d);
+  background: var(--teal-tint);
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.hero p {
+  color: var(--ink-2);
+  font-size: 1.02rem;
+  max-width: 640px;
+  margin: 0;
+}
+
+/* -------------------------------------------------------------------- */
+/* Disease panel cards (home grid)                                      */
+/* -------------------------------------------------------------------- */
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.panel-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--teal);
+}
+
+.panel-card:hover { transform: translateY(-2px); border-color: var(--teal); }
+
+.panel-code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+
+.panel-card h2 { font-size: 1.2rem; margin: 0; font-weight: 700; }
+
+.panel-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  margin-top: auto;
+}
+
+.status-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.status-pill.ready { background: var(--green-tint); color: var(--green); }
+.status-pill.pending { background: var(--amber-tint); color: var(--amber); }
+
+.panel-cta {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--teal-d);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* -------------------------------------------------------------------- */
+/* Form (lab requisition style)                                         */
+/* -------------------------------------------------------------------- */
+.form-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.form-header {
+  padding: 22px 26px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--teal-tint), transparent);
+}
+
+.form-header h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.form-header p { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
+
+.field-group { padding: 22px 26px; border-bottom: 1px dashed var(--line); }
+.field-group:last-of-type { border-bottom: none; }
+
+.field-group-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-d);
+  margin: 0 0 14px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+
+.field input, .field select {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.92rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-tint);
+}
+
+.form-actions {
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  background: var(--teal);
+  color: #fff;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.btn:hover { background: var(--teal-d); }
+.btn:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+.btn-secondary:hover { background: var(--paper); color: var(--ink); }
+
+.helper-text { font-size: 0.82rem; color: var(--ink-2); }
+
+/* -------------------------------------------------------------------- */
+/* Result readout                                                       */
+/* -------------------------------------------------------------------- */
+.result-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.result-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+
+.result-headline { font-size: 1.9rem; font-weight: 700; margin: 0; }
+.result-headline.risk-high { color: var(--red); }
+.result-headline.risk-low { color: var(--green); }
+
+.model-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.readout-number {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.readout-number .unit { font-size: 0.4em; color: var(--ink-2); font-weight: 500; }
+
+.gauge {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green) 0%, var(--amber) 55%, var(--red) 100%);
+  margin: 22px 0 10px;
+}
+
+.gauge-marker {
+  position: absolute;
+  top: -6px;
+  width: 4px;
+  height: 26px;
+  background: var(--ink);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.gauge-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+
+.risk-band {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+.risk-band.low { background: var(--green-tint); color: var(--green); }
+.risk-band.moderate { background: var(--amber-tint); color: var(--amber); }
+.risk-band.high { background: var(--red-tint); color: var(--red); }
+
+.result-actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+.error-card {
+  background: var(--red-tint);
+  border: 1px solid #f0c9c4;
+  border-radius: var(--radius);
+  padding: 28px;
+  color: var(--red);
+}
+.error-card h2 { margin-top: 0; }
+
+/* -------------------------------------------------------------------- */
+/* Footer                                                                */
+/* -------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  padding: 28px 0;
+}
+.footer-inner { display: flex; flex-direction: column; gap: 8px; }
+.disclaimer { font-size: 0.84rem; color: var(--ink); margin: 0; }
+.disclaimer strong { color: var(--red); }
+.footer-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+/* -------------------------------------------------------------------- */
+/* Responsive                                                           */
+/* -------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .header-inner { padding: 14px 18px; }
+  .main-content { padding: 32px 18px 48px; }
+  .result-card { padding: 24px; }
+  .form-header, .field-group, .form-actions { padding: 18px; }
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}

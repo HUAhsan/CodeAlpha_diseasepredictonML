@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{% if show_form %}{{ disease_label }} Assessment{% else %}Disease Prediction from Medical Data{% endif %}{% endblock %}
+
+{% block content %}
+
+{% if not show_form %}
+
+  <section class="hero">
+    <span class="eyebrow">Clinical Decision Support &middot; 4-Model Ensemble Comparison</span>
+    <h1>Disease Prediction from Medical Data</h1>
+    <p>
+      Select a diagnostic panel below. Each panel was trained by comparing Logistic Regression,
+      SVM, Random Forest, and XGBoost via 5-fold cross-validated grid search, with the
+      highest-F1 model deployed for inference.
+    </p>
+  </section>
+
+  <div class="panel-grid">
+    {% for d in diseases %}
+      {% set code = {"heart": "CARD&middot;01", "diabetes": "GLUC&middot;02", "breast_cancer": "ONC&middot;03"}[d.key] %}
+      <a href="{{ url_for('predict', disease=d.key) }}" class="panel-card">
+        <span class="panel-code">PANEL {{ code|safe }}</span>
+        <h2>{{ d.label }}</h2>
+        <div class="panel-meta">
+          <span>{{ d.n_features }} input fields</span>
+          {% if d.trained %}
+            <span class="status-pill ready">Model Ready</span>
+          {% else %}
+            <span class="status-pill pending">Not Trained</span>
+          {% endif %}
+        </div>
+        <span class="panel-cta">Start assessment &rarr;</span>
+      </a>
+    {% endfor %}
+  </div>
+
+{% else %}
+
+  <section class="hero">
+    <span class="eyebrow">{{ disease_label }} Panel</span>
+    <h1>Patient Data Entry</h1>
+    <p>Enter the values below exactly as recorded on the patient's chart or lab report.</p>
+  </section>
+
+  <form class="form-card" method="POST" action="{{ url_for('predict', disease=disease_key) }}">
+    <div class="form-header">
+      <h2>{{ disease_label }} Risk Assessment</h2>
+      <p>All fields are required. Values are validated and scaled automatically before inference.</p>
+    </div>
+
+    {% for group_name, fields in grouped_fields.items() %}
+      <div class="field-group">
+        {% if group_name != "main" %}
+          <p class="field-group-label">{{ group_name }} measurements</p>
+        {% endif %}
+        <div class="field-row">
+          {% for field in fields %}
+            <div class="field">
+              <label for="{{ field.name }}">{{ field.label }}</label>
+              {% if field.type == "select" %}
+                <select id="{{ field.name }}" name="{{ field.name }}" required>
+                  {% for value, text in field.choices %}
+                    <option value="{{ value }}">{{ text }}</option>
+                  {% endfor %}
+                </select>
+              {% else %}
+                <input
+                  type="number"
+                  id="{{ field.name }}"
+                  name="{{ field.name }}"
+                  step="{{ field.step or 1 }}"
+                  {% if field.min is defined %}min="{{ field.min }}"{% endif %}
+                  {% if field.max is defined %}max="{{ field.max }}"{% endif %}
+                  value="{{ field.default if field.default is defined else '' }}"
+                  required
+                >
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+
+    <div class="form-actions">
+      <span class="helper-text">Best model selected automatically by cross-validated F1 score.</span>
+      <button type="submit" class="btn">Run Prediction</button>
+    </div>
+  </form>
+
+{% endif %}
+
+{% endblock %}
